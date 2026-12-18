@@ -1,11 +1,11 @@
-/* A 2-D refracting cross-section, with a decorative beveled glass body.
+/* A 2-D refracting cross-section, flat poster edition.
    Lengths in CSS pixels, angles in radians except UI state.
    Schott N-SF10 Sellmeier coefficients, vacuum wavelength in micrometers. */
 (() => {
 'use strict'
 const $ = s=>document.querySelector(s)
-const scene=$('#darkroom'),canvas=$('canvas'),g=canvas.getContext('2d',{alpha:false})
-const source=$('#source'),glass=$('#prism'),polar=$('#polar'),menu=$('#menu'),surname=$('#surname')
+const scene=$('#darkroom'),canvas=$('#darkroom canvas'),g=canvas.getContext('2d',{alpha:false})
+const source=$('#source'),glass=$('#prism'),polar=$('#polar'),surname=$('#surname')
 const zh=document.documentElement.lang==='zh-CN', tr=(a,b)=>zh?b:a
 const pi=Math.PI,d=pi/180,{sin,cos,min,max,hypot}=Math
 const clamp=(v,a,b)=>min(max(a,v),b)
@@ -31,13 +31,13 @@ let W,H,S,C,A,L,R,E,P,O,theta,inc=53.6,t=.54,pol=34,mode=false,drag=null,queued=
 let shift=[0,0],grain,grainSeed=652
 const seed=()=> (grainSeed=(Math.imul(grainSeed,1664525)+1013904223)>>>0)/4294967296
 function coords(){
-  S=min(W*(W/H<.85?.51:.32),H*.51)
-  O=[W*(W/H<.85?.462:.479),H*(W/H<.85?.52:.508)]
+  S=min(W*(W/H<.85?.51:.32),H*.465)
+  O=[W*(W/H<.85?.464:.48),H*(W/H<.85?.5:.49)]
   C=add(O,mul(shift,S))
   A=along(C,-pi/2+tilt,S/Math.sqrt(3))
   L=along(A,2*pi/3+tilt,S);R=along(A,pi/3+tilt,S)
   E=mix(A,L,t)
-  const x=max(26,W*.074,C[0]-H*.891)
+  const x=max(26,W*.074,O[0]-.715*H)
   const allowed=Math.atan2(H*.91-E[1],E[0]-x)/d+N1/d
   inc=clamp(inc,51.25,max(51.25,min(70,allowed)))
   theta=N1-inc*d
@@ -51,6 +51,7 @@ function trace(k){
 }
 function project(){
   const ratio=min(2,window.devicePixelRatio||1)
+  if(!scene.clientWidth||!scene.clientHeight)return
   W=scene.clientWidth;H=scene.clientHeight
   canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)
   g.setTransform(ratio,0,0,ratio,0,0)
@@ -59,7 +60,7 @@ function project(){
   let c=tile.getContext('2d'),img=c.createImageData(192,192)
   for(let i=0;i<img.data.length;i+=4){img.data[i]=img.data[i+1]=img.data[i+2]=255;img.data[i+3]=Math.floor(seed()*5)}
   c.putImageData(img,0,0);grain=g.createPattern(tile,'repeat')
-  coords();draw()
+  coords();draw();announce()
 }
 function stops(a,list){list.forEach((v,i)=>a.addColorStop(i/(list.length-1),v));return a}
 function gradient(p,q,...list){return stops(g.createLinearGradient(...p,...q),list)}
@@ -74,93 +75,119 @@ function glow(p,r,color,strength=.5,fall=.32){
   for(const [x,v] of [[0,1],[.12,.52],[.38,fall],[.7,fall*.26],[1,0]]) a.addColorStop(x,'rgba('+color+','+v*strength+')')
   g.fillStyle=a;g.fillRect(p[0]-r,p[1]-r,r*2,r*2)
 }
-function flare(p,r,col){
-  g.save();g.globalCompositeOperation='lighter'
-  glow(p,r*4.5,col,.28,.08);glow(p,r,col,.6,.16);glow(p,r*.22,'239,246,255',.94,.18)
-  g.restore()
-}
 const setPos=(el,p,s)=>Object.assign(el.style,{left:p[0]+'px',top:p[1]+'px',width:s+'px',height:s+'px'})
-function body(){
-  const back=vec(-28*d,.106*S),outer=[A,R,L],rear=outer.map(p=>add(p,back))
-  const [a,r,l]=rear
-  glow(C,.83*S,'33,54,78',.23,.37)
-  glow(add(C,[0,.36*S]),.41*S,'71,88,103',.10)
-  poly(rear,gradient(a,l,'#1c2633','#050609','#15202b','#0e1015'))
-  line(rear,'#9fb5cf86',1,true)
-  const q=mix(a,r,.5)
-  poly([A,a,r,R],gradient(mix(A,R,.5),q,'#445161','#202832','#101318','#384653','#171e26','#7d8b98','#28323e'))
-  poly([A,a,r,R],gradient(A,R,'#f3fcff90','#878ea62a','#03070ebc','#28405a50','#d4e5e55b'))
-  poly([R,r,l,L],gradient(L,l,'#718093','#2b3c53','#090f19','#688093','#dae4ff54'))
-  poly([A,R,L],gradient(L,R,'#17202bce','#28344330','#06111ca6','#16202bb0','#11141e45'))
-  poly([A,R,L],gradient(A,mix(L,R,.5),'#d0e6ff47','#21334137','#060a1090','#0b0e1383','#10171ea3'))
-  line([l,a,r,l],'#adc7f272',.75)
-  for(let i=0;i<3;i++){
-    const p=outer[i],q=outer[(i+1)%3],mid=mix(p,q,.5),offset=sub(C,mid)
-    const U=f=>mix(p,C,f),V=f=>mix(q,C,f)
-    const bevel=(t1,t2,colors)=>poly([U(t1),V(t1),V(t2),U(t2)],gradient(mix(mid,C,t1),mix(mid,C,t2),...colors))
-    bevel(.001,.022,['#dbe6f5ad','#8c9fb57d','#1418238a','#465a7180'])
-    bevel(.022,.048,['#647a9261','#0e1c2761','#b6cce339'])
-    line([U(.051),V(.051)],gradient(p,q,'#e1f2ff85','#6f82983f','#e8faff87'),.68)
-    line([p,q],gradient(p,q,'#d7e6ff','#f3faff98','#9baac391','#d2e8ff84','#f8fdff'),1.25)
-    line([p,rear[i]],'#cbdaf7bd',1)
-    line([U(.015),V(.015)],gradient(p,q,'#f7ffff50','#a9d2fa0b','#e5f4ff77'),1)
-    glow(p,.06*S,'184,215,255',.28,.11)
+const reveal=$('#reveal'),resetButton=$('#reset')
+let active=false,lit=false,lastDelta=null,dose=0
+function revealLight(strength){
+  if(lit)strength=1
+  reveal.style.opacity=String(strength)
+  reveal.inert=mode||!lit
+  reveal.setAttribute('aria-hidden',String(mode||!lit))
+  resetButton.hidden=mode||!active
+}
+function hideClue(){
+  active=false;lit=false;lastDelta=null;dose=0;revealLight(0)
+}
+function aim(){
+  // Fixed target for this optical table, evaluated from its rest position.
+  // Exit rays are compared at the same x coordinate as the target.
+  const x=W*.845
+  const head=along(O,-pi/2+tilt,S/Math.sqrt(3))
+  const e=along(head,2*pi/3+tilt,.54*S)
+  const n=spectrum[124].n
+  function at(i,entry,a){
+    const mid=N1-Math.asin(sin(i*d)/n)
+    const v=hit(entry,vec(mid),a,vec(pi/3+tilt))
+    const beta=N2+Math.asin(n*sin(mid-N2))
+    return v[1]+(x-v[0])*Math.tan(beta)
   }
-  g.save()
-  line([A,R,L],'#899aac22',1,true);g.clip()
-  for(let i=0;i<3;i++){
-    const p=outer[i],q=outer[(i+1)%3]
-    poly([p,q,add(q,back),add(p,back)],gradient(p,q,'#bcd6ff12','#365a801a','#bdd4ef30'))
+  const y=at(61.7,e,head)
+  const span=max(9,at(53.6,e,head)-y)
+  return [x,y,at(inc,E,A)-y,span]
+}
+function align(){
+  if(mode||lit)return
+  const [x,y,delta,span]=aim()
+  if(!active&&Math.abs(delta-span)<.05)return
+  active=true
+  const threshold=min(.38*span,max(10,.20*span))
+  const across=lastDelta!==null&&lastDelta*delta<0
+  if(Math.abs(delta)<=threshold||across){
+    lit=true
+    $('#readout').textContent=tr('Aligned. ','已对准。')+reveal.querySelector('p').textContent
   }
-  poly([A,mix(A,R,.88),mix(L,R,.37)],gradient(L,R,'#08101908','#bfdbff08','#96aece1a'))
-  g.fillStyle=grain;g.fillRect(0,0,W,H)
-  g.restore()
+  lastDelta=delta
+  dose=clamp(1-(Math.abs(delta)-threshold)/(span-threshold),0,1)
+  revealLight(dose*.94)
+}
+function sight(){
+  if(!active||lit)return
+  const [x,y]=aim()
+  const r=W<600?7:9
+  glow([x,y],r*3,'193,228,255',.07+.22*dose,.21)
+  g.beginPath();g.arc(x,y,r,0,2*pi)
+  g.strokeStyle='rgba(236,245,255,'+(.5+.48*dose)+')'
+  g.lineWidth=1.1;g.stroke()
+  g.beginPath();g.arc(x,y,1.8,0,2*pi);g.fillStyle='#f8fcff';g.fill()
 }
 function renderGlass(){
   coords()
-  body()
-  const waves=spectrum.map(trace)
-  const middle=waves[120],last=waves.at(-1),first=waves[0]
+  const f=clamp(S/420,.79,1.35)
+  poly([A,L,R],gradient(A,mix(L,R,.5),'#161a20','#0c0f13','#090b0e'))
+  line([L,A,R,L],gradient(A,L,'#f1f3f6','#bfc4cb','#8f959f'),1.05*f)
+  const rays=spectrum.map(trace)
+  const violet=rays[0],red=rays.at(-1),center=rays[123]
+  // Build a smooth spectrum from thin transverse slices. Each screen location
+  // is interpolated between physically traced wavelengths, with display colors.
+  const ratio=g.getTransform().a
+  const xx=max(red.end[0],violet.end[0])
+  const stop=(r,x)=>r.end[1]+(x-r.end[0])*Math.tan(r.out)
+
   g.save()
-  const f=max(.7,min(S/405,1.3))
-  const shaft=gradient(P,E,'#f6fbff','#e1eaff','#fcfeff')
-  for(const [w,alpha] of [[24,.018],[12,.034],[6,.085],[3,.23],[1.38,.95]]){
-    g.globalAlpha=alpha
-    line([P,E],shaft,w*f)
-  }
-  g.globalAlpha=1
-  const p1=mix(E,middle.end,.5)
-  poly([E,first.end,last.end],gradient(E,middle.end,'#f3f9ff','#e6f4ffcf','#c7d7f63b'))
-  for(let i=waves.length-1;i>0;i--){
-    const a=waves[i],b=waves[i-1]
-    const c=a.col
-    const base=gradient(a.end,a.tip,'rgba('+c+',.86)','rgba('+c+',.98)','rgba('+c+',.90)','rgba('+c+',.77)')
-    g.globalAlpha=(.92-.51*Math.exp(-(i-1)/8)-.41*Math.exp(-(waves.length-i)/21))
-    const pts=[a.end,b.end,b.tip,a.tip]
-    poly(pts,base)
-    line([a.end,a.tip],base,max(.85,hypot(...sub(a.tip,b.tip))*1.12))
-    line([E,a.end],'rgba('+c+',.092)',1.55*f)
-  }
-  g.globalAlpha=1
-  const span=sub(first.end,last.end)
-  const ea=add(last.end,mul(span,-.14)),eb=add(first.end,mul(span,.12))
-  glow(ea,.135*S,'243,70,42',.24,.15)
-  glow(eb,.165*S,'118,106,246',.36,.18)
-  for(const [p,col] of [[first,'115,77,211'],[last,'239,74,32'],[middle,'52,226,194']]){
-    for(const [w,alpha] of [[30,.02],[15,.03],[8,.043]]){
-      line([p.end,p.tip],'rgba('+col+','+alpha+')',w*f)
+  const near=gradient(red.end,violet.end,'#ffe0db','#f9fff9','#c8d6ff')
+  poly([E,red.end,violet.end],near)
+  line([E,center.end],gradient(E,center.end,'#e1e7f2','#fffdea','#fcfaf2'),f*.95)
+  // Interpolate at device-pixel centers. Avoid overdraw and moiré between rays.
+  const X=Math.ceil(xx*ratio),Y=Math.floor(red.end[1]*ratio)-1
+  const nx=canvas.width-X,ny=min(canvas.height-Y,Math.ceil(violet.tip[1]*ratio)-Y+2)
+  const bridge=(X+1)/ratio
+  poly([red.end,[bridge,stop(red,bridge)],[bridge,stop(violet,bridge)],violet.end],near)
+  const raster=document.createElement('canvas')
+  raster.width=nx;raster.height=ny
+  const layer=raster.getContext('2d')
+  const im=layer.createImageData(nx,ny),buf=im.data
+  const bands=rays.slice().reverse().map((ray,i)=>({
+    y:stop(ray,(X+.5)/ratio)*ratio-Y-.5,slope:Math.tan(ray.out),
+    c:ray.col.split(',').map(Number),
+    a:(1-.98*Math.exp(-i/25)-.99*Math.exp(-(295-i)/10))
+  }))
+  for(let x=0;x<nx;x++){
+    let lo=bands[0],a=lo.y
+    const progress=x/nx
+    const light=225-155*progress**2.25
+    for(let i=1;i<bands.length;i++){
+      const hi=bands[i],b=hi.y
+      for(let y=max(0,Math.ceil(a));y<b&&y<ny;y++){
+        const w=(y-a)/(b-a),v=1-w,offset=4*(x+y*nx)
+        buf[offset]=lo.c[0]*v+hi.c[0]*w
+        buf[offset+1]=lo.c[1]*v+hi.c[1]*w
+        buf[offset+2]=lo.c[2]*v+hi.c[2]*w
+        buf[offset+3]=(lo.a*v+hi.a*w)*light
+      }
+      lo.y+=lo.slope;lo=hi;a=b
     }
+    lo.y+=lo.slope
   }
-  const fade=gradient(middle.end,middle.tip,'#03040500','#0304050e','#0304052f','#03040571')
-  poly([first.end,first.tip,last.tip,last.end],fade)
-  g.globalCompositeOperation='screen'
-  poly([E,along(E,theta+pi/2,1.35*f),mix(first.end,last.end,.5)],'#f3f8ffba')
-  line([E,mix(E,middle.end,.43)],gradient(E,p1,'#ffffff','#ffffff00'),1.6*f)
-  line([mix(E,A,.14),mix(E,L,.2)],gradient(mix(E,A,.14),mix(E,L,.2),'#ffffff00','#eafaff','#ffffff00'),1.45*f)
-  line([ea,eb],gradient(ea,eb,'#ffc7a6','#ecffda','#9be5ff','#b4a1ff'),1.1*f)
-  flare(E,15*f,'164,202,255');flare(P,(16+glimmer*7)*f,'207,227,255')
-  glow(P,3.8*f,'255,255,255',1,.98)
+  layer.putImageData(im,0,0)
+  g.setTransform(1,0,0,1,0,0)
+  g.drawImage(raster,X,Y)
   g.restore()
+  line([P,E],'#e9edf519',4*f)
+  line([P,E],'#fffef9',1.18*f)
+  glow(E,8*f,'223,232,248',.23,.1)
+  glow(P,(11+glimmer*3)*f,'207,227,255',.30,.16)
+  g.beginPath();g.arc(...P,2.85*f,0,2*pi);g.fillStyle='#fffcf5';g.fill()
+  sight()
   setPos(source,P,58);setPos(glass,C,S*.67)
 }
 // An artistic microscope field. Intensity follows a squared projection for each bundle.
@@ -208,6 +235,7 @@ function renderFibers(){
 }
 function draw(){
   queued=false
+  if(!W||!H||!scene.clientWidth)return
   g.fillStyle='#030405';g.fillRect(0,0,W,H)
   if(mode)renderFibers();else renderGlass()
 }
@@ -228,17 +256,18 @@ function movePrism(delta){
 }
 function toggle(on){
   mode=on;drag=null
-  $('#swap').textContent=on?tr('Back to prism','返回棱镜'):tr('Try polarization','体验偏振')
-  $('#guide').textContent=on?tr('Drag around the dial. Brightness follows the analyzer angle in this artistic model.','沿圆周拖动，观察纤维笔画随检偏方向交替明暗。这是艺术示意。'):tr('Drag the white light up or down. Move the prism to shift the entry point. Arrow keys work too.','上下拖动白光改变入射角，移动棱镜改变入射点，也可用方向键调节。')
+  reveal.hidden=mode;revealLight(dose*.94)
+
   surname.setAttribute('aria-pressed',String(on))
   polar.hidden=!on;glass.hidden=source.hidden=on
   $('#exit').hidden=!on
+  window.dispatchEvent(new CustomEvent('field-change',{detail:on}))
   redraw();announce()
 }
-function reset(){inc=53.6;t=.54;shift=[0,0];pol=34;coords();redraw();announce()}
+function reset(){hideClue();inc=53.6;t=.54;shift=[0,0];pol=34;coords();redraw();announce()}
 scene.addEventListener('pointerdown',e=>{
   if(e.button!==0||drag)return
-  if(menu.open){menu.open=false;return}
+
   let p=[e.clientX,e.clientY]
   const close=hypot(...sub(p,C))<S*.51
   drag={id:e.pointerId,kind:mode?'turn':close&&e.target!==source?'glass':'light',p,y:P[1]}
@@ -255,7 +284,7 @@ scene.addEventListener('pointermove',e=>{
     inc=N1/d+Math.atan2(drag.y+p[1]-drag.p[1]-E[1],E[0]-P[0])/d
     coords()
   }
-  redraw()
+  align();redraw()
 })
 for(const e of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(e,()=>{drag=null;announce()})
 for(const el of [source,glass,polar])el.addEventListener('keydown',e=>{
@@ -266,27 +295,26 @@ for(const el of [source,glass,polar])el.addEventListener('keydown',e=>{
   if(mode)pol=(pol+(dir[0]+dir[1])*5*speed+360)%360
   else if(el===source){inc+=(dir[0]+dir[1])*speed;coords()}
   else movePrism(mul(dir,speed*S*.019))
-  redraw();announce()
+  align();redraw();announce()
 })
 document.addEventListener('keydown',e=>{
+  if(!W||!H||!scene.clientWidth)return
   if(e.key==='Escape'){
-    if(menu.open){menu.open=false;menu.querySelector('summary').focus()}
-    else if(mode){toggle(false);surname.focus()}
+    if(mode){toggle(false);surname.focus()}
     else reset()
   }
   if(e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset()
 })
-document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
+
 surname.onclick=()=>toggle(!mode)
 const leave=()=>{if(mode){toggle(false);surname.focus({preventScroll:true})}}
 $('#exit').onclick=leave
 $('#exit').addEventListener('pointerup',e=>{if(e.pointerType==='touch')leave()})
-$('#swap').onclick=()=>{menu.open=false;toggle(!mode);(mode?polar:source).focus()}
-$('#reset').onclick=()=>{menu.open=false;reset();(mode?polar:source).focus()}
-$('.controls').hidden=false
+resetButton.onclick=()=>{reset();source.focus({preventScroll:true})}
+resetButton.addEventListener('pointerup',e=>{if(e.pointerType==='touch')reset()})
 scene.classList.add('ready')
 addEventListener('resize',project)
-project();announce()
+project();if(W)announce()
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const start=performance.now()
  function welcome(time){

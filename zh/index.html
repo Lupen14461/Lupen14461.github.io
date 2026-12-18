@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>田思成 · 首页</title>
-  <meta name="description" content="田思成 · 光与棱镜。">
+  <meta name="description" content="田思成 · 偏振与色散的互动原理演示。">
   <meta name="theme-color" content="#030405">
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="zh-CN" href="../zh/">
@@ -12,42 +12,68 @@
   <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/app.js"></script>
-  <script defer src="../assets/glass.js"></script>
+  <link rel="stylesheet" href="../assets/stage.css"><script defer src="../assets/glass.js"></script><script defer src="../assets/stage.js"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
   
   <header class="shell">
-    
-    <details id="menu"><summary aria-label="菜单与光学互动" title="菜单"><span></span><span></span></summary>
-    <div class="popover">
+    <h1 class="wordmark"><button id="surname" aria-label="田，体验偏振" aria-pressed="false" title="体验偏振">田</button>思成</h1>
     <nav aria-label="主导航">
       <a href="../zh/research/" >研究</a>
       <a href="../zh/notes/" >笔记</a>
       <a href="../zh/cv/" >简历</a>
-      <a href="../zh/contact/" >联系</a>
     </nav>
     <div class="language" aria-label="Language">
       <a href="../" lang="en" hreflang="en" >EN</a><span>/</span><a href="../zh/" lang="zh-CN" hreflang="zh-CN" aria-current="true">中文</a>
     </div>
-    
-      <div class="controls" hidden>
-      <button id="swap">体验偏振</button><button id="reset">复位</button>
-      <p id="guide">上下拖动白光改变入射角，拖动棱镜改变入射点，也可用方向键调节。</p>
-      </div>
-    </div></details>
   </header>
   <main id="main" class="shell">
-<section class="hero">
-  <h1><button id="surname" aria-label="田，体验偏振" aria-pressed="false" title="体验偏振">田</button>思成</h1>
+<section class="hero" aria-label="互动光学原理演示">
+    <div class="instrument" id="instrument">
+    <div class="tabletop">
+      <img class="studio" src="../assets/studio.webp" alt="光学台上的光源、可调虹膜光阑、旋转检偏器和透射投影屏。" width="2100" height="966" fetchpriority="high">
+      <canvas id="optical" aria-hidden="true"></canvas>
+      
+      <div class="optic iris" id="iris" tabindex="0" role="slider" aria-label="光阑" aria-describedby="instruction" aria-valuemin="18" aria-valuemax="100" aria-valuenow="68">
+        <div class="detail"><img alt="" src="../assets/iris.webp" width="650" height="650"><canvas aria-hidden="true"></canvas></div>
+        <span class="meter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 15-5l1 3M16 10l4 1 1-4M20 14a8 8 0 0 1-14 4"/></svg>光阑 <b></b></span>
+      </div>
+      
+      <div class="optic dial" id="dial" tabindex="0" role="slider" aria-label="检偏器" aria-describedby="instruction" aria-valuemin="0" aria-valuemax="360" aria-valuenow="18">
+        <div class="detail"><img alt="" src="../assets/dial.webp" width="650" height="650"><canvas aria-hidden="true"></canvas></div>
+        <span class="meter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 15-5l1 3M16 10l4 1 1-4M20 14a8 8 0 0 1-14 4"/></svg>检偏器 <b></b></span>
+      </div>
+      
+    </div>
+    <div id="instruction">拖动光阑和检偏器，让横竖两组纤维同时亮起。</div>
+    <div class="discovery" aria-hidden="true" inert><a href="../zh/notes/when-the-edge-moves/">是细丝移动了，还是标记转了方向？ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+    <output id="found" class="sr" aria-live="polite"></output>
+  </div>
+  <div id="tools">
+    <div class="modes" role="group" aria-label="光学原理演示">
+      <button id="use-bench" aria-pressed="true">偏振</button>
+      <button id="use-prism" aria-pressed="false">棱镜</button>
+    </div>
+    <div class="hardware">
+      <button id="restore" title="复位" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg></button>
+      <button id="sound" aria-pressed="false" aria-label="机械声" title="机械声"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
+    </div>
+  </div>
   <button id="exit" hidden aria-label="返回棱镜" title="返回棱镜">×</button>
+  <p class="sr" id="guide">向下拖光源或使用向下键，让光谱对准小圆环。按 R 复位。</p>
   <div id="darkroom">
     <canvas aria-hidden="true"></canvas>
-    <button id="source" class="handle" aria-label="上下拖动光源改变角度，或使用方向键调节。" title="拖动光源 · ↑ ↓"></button>
-    <button id="prism" class="handle" aria-label="拖动棱镜，或使用方向键移动棱镜。" title="移动棱镜 · 方向键"></button>
+    <button id="source" aria-describedby="guide" class="handle" aria-label="上下拖动光源改变角度，或使用方向键调节。" title="拖动光源 · ↑ ↓"></button>
+    <button id="prism" aria-describedby="guide" class="handle" aria-label="拖动棱镜，或使用方向键移动棱镜。" title="移动棱镜 · 方向键"></button>
     <button id="polar" class="handle" hidden aria-label="绕中心拖动或按方向键转动检偏器" title="旋转检偏器 · 方向键"></button>
     <output id="readout" class="sr" aria-live="polite"></output>
   </div>
+  <aside id="reveal" aria-hidden="true" inert>
+    <p>是细丝移动了，还是荧光标记改变了朝向？</p>
+    <a href="../zh/notes/when-the-edge-moves/">读这篇笔记 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+  </aside>
+  <button id="reset" hidden title="复位 · R" aria-label="收起问题并复位光路"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg></button>
 </section>
 </main>
   
