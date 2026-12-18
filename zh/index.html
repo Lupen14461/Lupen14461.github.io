@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>田思成 · 首页</title>
+  <meta name="description" content="田思成 · 光与棱镜。">
+  <meta name="theme-color" content="#030405">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js"></script>
+  <script defer src="../assets/glass.js"></script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">跳到正文</a>
+  
+  <header class="shell">
+    
+    <details id="menu"><summary aria-label="菜单与光学互动" title="菜单"><span></span><span></span></summary>
+    <div class="popover">
+    <nav aria-label="主导航">
+      <a href="../zh/research/" >研究</a>
+      <a href="../zh/notes/" >笔记</a>
+      <a href="../zh/cv/" >简历</a>
+      <a href="../zh/contact/" >联系</a>
+    </nav>
+    <div class="language" aria-label="Language">
+      <a href="../" lang="en" hreflang="en" >EN</a><span>/</span><a href="../zh/" lang="zh-CN" hreflang="zh-CN" aria-current="true">中文</a>
+    </div>
+    
+      <div class="controls" hidden>
+      <button id="swap">体验偏振</button><button id="reset">复位</button>
+      <p id="guide">上下拖动白光改变入射角，拖动棱镜改变入射点，也可用方向键调节。</p>
+      </div>
+    </div></details>
+  </header>
+  <main id="main" class="shell">
+<section class="hero">
+  <h1><button id="surname" aria-label="田，体验偏振" aria-pressed="false" title="体验偏振">田</button>思成</h1>
+  <button id="exit" hidden aria-label="返回棱镜" title="返回棱镜">×</button>
+  <div id="darkroom">
+    <canvas aria-hidden="true"></canvas>
+    <button id="source" class="handle" aria-label="上下拖动光源改变角度，或使用方向键调节。" title="拖动光源 · ↑ ↓"></button>
+    <button id="prism" class="handle" aria-label="拖动棱镜，或使用方向键移动棱镜。" title="移动棱镜 · 方向键"></button>
+    <button id="polar" class="handle" hidden aria-label="绕中心拖动或按方向键转动检偏器" title="旋转检偏器 · 方向键"></button>
+    <output id="readout" class="sr" aria-live="polite"></output>
+  </div>
+</section>
+</main>
+  
+</body></html>
