@@ -9,16 +9,18 @@
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="zh-CN" href="./zh/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/ming.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/style.css">
   <script src="./assets/app.js"></script>
-  <link rel="stylesheet" href="./assets/stage.css"><script defer src="./assets/glass.js"></script><script defer src="./assets/stage.js"></script>
+  <script defer src="./assets/glass.js?v=prism2"></script>
+  <link rel="stylesheet" href="./assets/edition.css">
+  <script defer src="./assets/beam.js"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
   
   <header class="shell">
-    <h1 class="wordmark">Sicheng <button id="surname" aria-label="Tian, explore polarization" aria-pressed="false" title="Try polarization">Tian</button></h1>
+    <h1 class="wordmark" lang="en"><span class="ink">Sicheng </span><button id="surname" aria-label="Tian, explore polarization" aria-pressed="false" title="Try polarization"><span class="ink">Tian</span></button><canvas id="glint" width="870" height="262" aria-hidden="true"></canvas></h1>
     <nav aria-label="Main">
       <a href="./research/" >Research</a>
       <a href="./notes/" >Notes</a>
@@ -30,36 +32,6 @@
   </header>
   <main id="main" class="shell">
 <section class="hero" aria-label="Interactive optical demonstration">
-    <div class="instrument" id="instrument">
-    <div class="tabletop">
-      <img class="studio" src="./assets/studio.webp" alt="An optical bench with a light source, adjustable iris, rotating analyzer and a rear projection screen." width="2100" height="966" fetchpriority="high">
-      <canvas id="optical" aria-hidden="true"></canvas>
-      
-      <div class="optic iris" id="iris" tabindex="0" role="slider" aria-label="Iris" aria-describedby="instruction" aria-valuemin="18" aria-valuemax="100" aria-valuenow="68">
-        <div class="detail"><img alt="" src="./assets/iris.webp" width="650" height="650"><canvas aria-hidden="true"></canvas></div>
-        <span class="meter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 15-5l1 3M16 10l4 1 1-4M20 14a8 8 0 0 1-14 4"/></svg>Iris <b></b></span>
-      </div>
-      
-      <div class="optic dial" id="dial" tabindex="0" role="slider" aria-label="Analyzer" aria-describedby="instruction" aria-valuemin="0" aria-valuemax="360" aria-valuenow="18">
-        <div class="detail"><img alt="" src="./assets/dial.webp" width="650" height="650"><canvas aria-hidden="true"></canvas></div>
-        <span class="meter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 15-5l1 3M16 10l4 1 1-4M20 14a8 8 0 0 1-14 4"/></svg>Analyzer <b></b></span>
-      </div>
-      
-    </div>
-    <div id="instruction">Drag the rings until both sets of fibers glow.</div>
-    <div class="discovery" aria-hidden="true" inert><a href="./notes/when-the-edge-moves/">Did the filament move, or did its labels turn? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
-    <output id="found" class="sr" aria-live="polite"></output>
-  </div>
-  <div id="tools">
-    <div class="modes" role="group" aria-label="Optical demonstration">
-      <button id="use-bench" aria-pressed="true">Polarization</button>
-      <button id="use-prism" aria-pressed="false">Prism</button>
-    </div>
-    <div class="hardware">
-      <button id="restore" title="Reset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg></button>
-      <button id="sound" aria-pressed="false" aria-label="Mechanical sounds" title="Mechanical sounds"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
-    </div>
-  </div>
   <button id="exit" hidden aria-label="Back to prism" title="Back to prism">×</button>
   <p class="sr" id="guide">Drag the source down or use the down arrow. Aim the spectrum at the small ring. Press R to reset.</p>
   <div id="darkroom">

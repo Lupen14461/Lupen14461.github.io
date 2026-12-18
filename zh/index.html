@@ -3,22 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>田思成 · 首页</title>
-  <meta name="description" content="田思成 · 偏振与色散的互动原理演示。">
+  <title>Sicheng Tian · 首页</title>
+  <meta name="description" content="Sicheng Tian · 偏振与色散的互动原理演示。">
   <meta name="theme-color" content="#030405">
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="zh-CN" href="../zh/">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/ming.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/app.js"></script>
-  <link rel="stylesheet" href="../assets/stage.css"><script defer src="../assets/glass.js"></script><script defer src="../assets/stage.js"></script>
+  <script defer src="../assets/glass.js?v=prism2"></script>
+  <link rel="stylesheet" href="../assets/edition.css">
+  <script defer src="../assets/beam.js"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">跳到正文</a>
   
   <header class="shell">
-    <h1 class="wordmark"><button id="surname" aria-label="田，体验偏振" aria-pressed="false" title="体验偏振">田</button>思成</h1>
+    <h1 class="wordmark" lang="en"><span class="ink">Sicheng </span><button id="surname" aria-label="Tian，体验偏振" aria-pressed="false" title="体验偏振"><span class="ink">Tian</span></button><canvas id="glint" width="870" height="262" aria-hidden="true"></canvas></h1>
     <nav aria-label="主导航">
       <a href="../zh/research/" >研究</a>
       <a href="../zh/notes/" >笔记</a>
@@ -30,36 +32,6 @@
   </header>
   <main id="main" class="shell">
 <section class="hero" aria-label="互动光学原理演示">
-    <div class="instrument" id="instrument">
-    <div class="tabletop">
-      <img class="studio" src="../assets/studio.webp" alt="光学台上的光源、可调虹膜光阑、旋转检偏器和透射投影屏。" width="2100" height="966" fetchpriority="high">
-      <canvas id="optical" aria-hidden="true"></canvas>
-      
-      <div class="optic iris" id="iris" tabindex="0" role="slider" aria-label="光阑" aria-describedby="instruction" aria-valuemin="18" aria-valuemax="100" aria-valuenow="68">
-        <div class="detail"><img alt="" src="../assets/iris.webp" width="650" height="650"><canvas aria-hidden="true"></canvas></div>
-        <span class="meter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 15-5l1 3M16 10l4 1 1-4M20 14a8 8 0 0 1-14 4"/></svg>光阑 <b></b></span>
-      </div>
-      
-      <div class="optic dial" id="dial" tabindex="0" role="slider" aria-label="检偏器" aria-describedby="instruction" aria-valuemin="0" aria-valuemax="360" aria-valuenow="18">
-        <div class="detail"><img alt="" src="../assets/dial.webp" width="650" height="650"><canvas aria-hidden="true"></canvas></div>
-        <span class="meter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 15-5l1 3M16 10l4 1 1-4M20 14a8 8 0 0 1-14 4"/></svg>检偏器 <b></b></span>
-      </div>
-      
-    </div>
-    <div id="instruction">拖动光阑和检偏器，让横竖两组纤维同时亮起。</div>
-    <div class="discovery" aria-hidden="true" inert><a href="../zh/notes/when-the-edge-moves/">是细丝移动了，还是标记转了方向？ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
-    <output id="found" class="sr" aria-live="polite"></output>
-  </div>
-  <div id="tools">
-    <div class="modes" role="group" aria-label="光学原理演示">
-      <button id="use-bench" aria-pressed="true">偏振</button>
-      <button id="use-prism" aria-pressed="false">棱镜</button>
-    </div>
-    <div class="hardware">
-      <button id="restore" title="复位" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg></button>
-      <button id="sound" aria-pressed="false" aria-label="机械声" title="机械声"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
-    </div>
-  </div>
   <button id="exit" hidden aria-label="返回棱镜" title="返回棱镜">×</button>
   <p class="sr" id="guide">向下拖光源或使用向下键，让光谱对准小圆环。按 R 复位。</p>
   <div id="darkroom">

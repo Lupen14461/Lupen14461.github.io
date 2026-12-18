@@ -1,0 +1,106 @@
+/* Self-hosted subsets. The second face in each family covers the rest of GB 2312. */
+@font-face{font-family:Ming;src:url(ming.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:MingExt;src:url(ming-ext.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Han;src:url(han.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:HanExt;src:url(han-ext.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--display:Ming,MingExt,"Songti SC","SimSun",serif;--text:DM,Han,HanExt,"PingFang SC","Microsoft YaHei",sans-serif}
+:lang(zh-CN),.meter:lang(zh-CN),.meter b:lang(zh-CN){font-family:var(--text);line-break:strict}
+body header.shell :is(nav,.language) :is(a,span),.sub :is(h1,h2,h3),.sub .entry h3,.sub.cv h3,footer.shell a,.sub .textlink,.sub .back,.sub .button{
+ font-family:var(--display)!important;font-weight:900!important;font-synthesis:none
+}
+body header.shell :is(nav,.language) :is(a,span){padding:0 0 .11em;letter-spacing:.002em}
+body header.shell nav a{font-size:1.04em}
+body header.shell nav a:lang(zh-CN){font-size:1.08em;letter-spacing:.05em}
+body header.shell .language a{font-size:1.03em;letter-spacing:.012em}
+body header.shell .language a:lang(zh-CN){font-size:1.09em;letter-spacing:.04em}
+body header.shell .language span{font-size:.88em}
+body header.shell .wordmark,body.home header.shell h1.wordmark{
+ position:relative;display:block;inset:auto;top:-3px;
+ width:var(--mark);height:auto;aspect-ratio:275/61;margin:0;padding:0;
+ font:900 calc(var(--mark)*.15272)/1.45 var(--display);font-synthesis:none;
+ letter-spacing:-.026em;word-spacing:.034em;white-space:nowrap;pointer-events:auto;
+ text-shadow:none;color:#f4f3ef;overflow:visible
+}
+body header.shell .wordmark .ink{font:inherit;letter-spacing:inherit;white-space:pre}
+#glint{position:absolute;inset:-57.377049% auto auto -29.090909%;pointer-events:none;width:158.181818%;height:214.754098%}
+.wordmark.drawn .ink{opacity:0}
+.wordmark.drawn #surname{position:absolute;inset:0 0 0 auto;width:36%;height:100%;z-index:2;display:block}
+#surname:focus-visible,header a.wordmark:focus-visible{outline-offset:3px}
+@media screen{
+ :root{--edge:7.3vw;--mast:136px;--mark:275px}
+ .sub{margin-top:42px}
+ .sub h1{font-size:clamp(50px,5.25vw,77px);line-height:1.13;letter-spacing:-.032em;overflow-wrap:anywhere}
+ .sub h1:lang(zh-CN){line-height:1.23;letter-spacing:.025em}
+ .sub h2{font-size:clamp(27px,2.4vw,36px);line-height:1.4;letter-spacing:-.015em}
+ .sub h2:lang(zh-CN),.sub h3:lang(zh-CN){letter-spacing:.025em}
+ .sub h3{line-height:1.42;letter-spacing:-.015em}
+ .sub.cv h1{font-size:clamp(41px,4.35vw,64px)}
+ .sub.cv h3{font-size:21px}
+ .sub.cv .degree p{margin-top:7px}
+ .sub :is(time,.type,.kicker){font-variant-numeric:tabular-nums}
+ .sub .entry{grid-template-columns:144px minmax(0,1fr) auto auto;gap:24px}
+ .sub .entry h3{font-size:clamp(23px,2vw,29px);overflow-wrap:anywhere}
+ .sub .entry p:lang(zh-CN){line-height:1.85}
+ .sub .lead:lang(zh-CN){max-width:31em;line-height:1.77}
+ .sub .prose:lang(zh-CN){max-width:37em;line-height:1.94;font-size:18px}
+ .prose:lang(zh-CN) p,.cv p:lang(zh-CN){letter-spacing:.022em}
+ .sub time:lang(zh-CN){letter-spacing:.03em}
+ .sub .kicker:lang(zh-CN){letter-spacing:.065em}
+ .article .back{margin-bottom:46px;letter-spacing:.015em}
+ .article .kicker{margin-bottom:22px}
+ .article h1:lang(en){font-size:61px;line-height:1.17;letter-spacing:-.018em;word-spacing:.018em}
+ .article h1:lang(zh-CN){font-size:69px;line-height:1.23;letter-spacing:.025em}
+ .article h2{font-size:30px;line-height:1.24;letter-spacing:-.016em;margin-top:1.2em;word-spacing:.018em}
+ .article h2:lang(zh-CN){letter-spacing:.025em;font-size:36px}
+ .article .prose{margin-top:34px}
+ .research h1 em{font:inherit;color:#c2dcd0}
+ .research .prose{max-width:37em}
+ .home #reveal p:lang(zh-CN){font-family:var(--display);font-weight:900}
+ .home #reset{left:auto;right:var(--edge);bottom:4.7vh;background:#050707c9}
+ .home #reveal{pointer-events:none}
+ .home #reveal[aria-hidden=false]{pointer-events:auto}
+}
+@media screen and (max-width:990px) and (min-width:821px){:root{--edge:5.8vw;--mark:237px}}
+@media screen and (max-width:820px) and (min-height:501px){
+ :root{--edge:6.5vw;--bar-size:42px;--mast:134px;--mark:clamp(184px,50.25vw,225px)}
+ body header.shell .wordmark,body.home header.shell h1.wordmark{top:0}
+ body header.shell nav a,body header.shell .language a{font-size:.98em}
+ body header.shell nav a:lang(zh-CN),body header.shell .language a:lang(zh-CN){font-size:1.04em}
+}
+@media screen and (max-width:820px){
+ .sub{margin-top:20px}
+ .sub :is(h1,h1:lang(zh-CN)){font-size:clamp(34px,10.5vw,56px);line-height:1.24}
+ .sub.cv h1{font-size:clamp(29px,8.65vw,49px)}
+ .research h1:lang(en){font-size:clamp(25px,8.1vw,55px);line-height:1.23}
+ .sub.cv h3{font-size:18px}
+ .sub .section-head,.sub.cv .degree{display:block}
+ .sub.cv .button{margin-top:20px}
+ .sub.cv .degree time{display:block;margin-top:7px}
+ .sub .entry{grid-template-columns:minmax(0,1fr) auto;gap:16px 10px}
+ .sub .entry>div{grid-column:1;grid-row:2}
+ .sub .entry .type{justify-self:end}
+ .sub .entry h3{font-size:clamp(21px,5.7vw,27px)}
+ .sub .prose:lang(zh-CN){font-size:17px;line-height:1.89}
+ .article .back{margin-bottom:35px}
+ .article .kicker{margin-bottom:15px}
+ .article .prose{margin-top:26px}
+ .article h1:lang(en){font-size:clamp(28px,8.55vw,51px);line-height:1.21;letter-spacing:-.015em}
+ .article h1:lang(zh-CN){font-size:clamp(28px,9vw,54px);line-height:1.35;letter-spacing:.012em}
+ .article h2,.article h2:lang(zh-CN){font-size:25px;line-height:1.45}
+ .article h2:lang(en){font-size:23px}
+}
+@media screen and (max-height:500px){
+ :root{--edge:4vw;--mast:70px;--mark:min(32vw,204px)}
+ body header.shell .wordmark,body.home header.shell h1.wordmark{top:0}
+ body header.shell nav a,body header.shell .language a{font-size:.93em}
+}
+@media screen and (max-height:500px) and (max-width:485px){:root{--mast:88px;--mark:146px}}
+@media screen and (max-width:370px){:root{--edge:5.5vw}}
+@media print{
+ .cv .cv-name{font-family:var(--display)!important;font-size:32pt!important;letter-spacing:-.024em!important;word-spacing:.03em!important}
+ .cv h2{font-size:16pt!important}
+ .cv h3{font-size:11pt!important}
+ .cv h3:lang(zh-CN){letter-spacing:.025em}
+ .cv section p:lang(zh-CN){line-height:1.57}
+}
+
